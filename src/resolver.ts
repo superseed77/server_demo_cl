@@ -1,5 +1,5 @@
 import { title } from "node:process"
-import { getJobs } from "./db/jobs.js"
+import {  getJob, getJobs } from "./db/jobs.js"
 import { JobEntity } from "./db/types.js"
 import { random } from "nanoid"
 import { getCompany } from "./db/companies.js"
@@ -8,10 +8,7 @@ export const resolvers = {
 
     Query: {
 
-        job: (_, {id}) => {
-            console.log('query args', id);
-            return null
-        },
+        job: (_, {id}) => getJob(id),
 
         jobs: () => getJobs()
 

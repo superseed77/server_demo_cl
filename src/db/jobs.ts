@@ -30,9 +30,9 @@ export async function countJobs() {
 //   return await getJobTable().select().where({ companyId });
 // }
 
-// export async function getJob(id: string) {
-//   return await getJobTable().first().where({ id });
-// }
+export async function getJob(id: string) {
+  return await getJobTable().first().where({ id });
+}
 
 // type CreateJobOptions = Pick<JobEntity, 'companyId' | 'title' | 'description'>;
 
