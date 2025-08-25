@@ -1,10 +1,15 @@
 type Query {
+  """ requesting jobs offers """
   jobs: [Job!]!
 }
 
+"""
+This is the representation of a job offer
+"""
 type Job {
   id: ID!
   title: String!
+  """ this date is a iso format """
   date: String!
   description: String
 }
