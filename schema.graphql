@@ -1,4 +1,5 @@
 type Query {
+  company(id: ID): Company
   """ requesting jobs offers """
   jobs: [Job!]!
   """ requesting on specific job offer """
