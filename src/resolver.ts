@@ -8,27 +8,10 @@ export const resolvers = {
 
         jobs: () => getJobs()
 
-        // hello: () => 'hello all'
+       
 
-        // jobs: () => {
-            
-        //     // null
-        //   return   [
-        //         {
-        //         id: 'iuoiu',
-        //         title: 'title',
-        //         description: 'description is',
-        //         nimp:'hello'
-        //     },
-        //     {
-        //         id: 'iuoiu',
-        //         title: 'title2',
-        //         description: 'description is',
-        //         nimp:'hello'
-        //     },
-            
-        // ]
-        // }
-
+    }, 
+    Job: {
+        date: () => '2025-07-04'
     }
 }
