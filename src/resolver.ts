@@ -10,12 +10,10 @@ export const resolvers = {
 
         jobs: () => getJobs()
 
-       
-
-    }, 
+    },
     Job: {
-        
-        title: () => `resolver title ${Math.random()}`,
+
+        title: (job: JobEntity) =>job.title, //this is the default behavior
         date: (job: JobEntity) => {
             console.log(job, 'inside resolver')
             return job.createdAt //.slice(0, 'yyyy-mm-dd'.length);
