@@ -8,6 +8,10 @@ export const resolvers = {
 
     Query: {
 
+        job: (_, {id}) => {
+            console.log('query args', id);
+            return null
+        },
 
         jobs: () => getJobs()
 

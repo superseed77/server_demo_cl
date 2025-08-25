@@ -1,6 +1,8 @@
 type Query {
   """ requesting jobs offers """
   jobs: [Job!]!
+  """ requesting on specific job offer """
+  job(id: ID!): Job
 }
 
 """
