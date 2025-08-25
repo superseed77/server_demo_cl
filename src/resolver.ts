@@ -1,6 +1,7 @@
 import { title } from "node:process"
 import { getJobs } from "./db/jobs.js"
 import { JobEntity } from "./db/types.js"
+import { random } from "nanoid"
 
 export const resolvers = {
 
@@ -13,7 +14,10 @@ export const resolvers = {
 
     }, 
     Job: {
+        
+        title: () => `resolver title ${Math.random()}`,
         date: (job: JobEntity) => {
+            console.log(job, 'inside resolver')
             return job.createdAt //.slice(0, 'yyyy-mm-dd'.length);
         }
     }
