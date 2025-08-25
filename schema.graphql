@@ -12,4 +12,11 @@ type Job {
   """ this date is a iso format """
   date: String!
   description: String
+  company: Company!
+}
+
+type Company {
+  id: ID!
+  name: String!
+  description: String
 }

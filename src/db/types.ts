@@ -5,3 +5,9 @@ export interface JobEntity {
   description?: string;
   createdAt: string;
 }
+
+export interface CompanyEntity {
+  id: string;
+  name: string;
+  description?: string;
+}
