@@ -26,9 +26,9 @@ export async function countJobs() {
 //   return await query;
 // }
 
-// export async function getJobsByCompany(companyId: string) {
-//   return await getJobTable().select().where({ companyId });
-// }
+export async function getJobsByCompany(companyId: string) {
+  return await getJobTable().select().where({ companyId });
+}
 
 export async function getJob(id: string) {
   return await getJobTable().first().where({ id });
