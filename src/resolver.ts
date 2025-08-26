@@ -1,13 +1,21 @@
-import { title } from "node:process"
+import {GraphQLError} from 'graphql'
 import {  getJob, getJobs, getJobsByCompany } from "./db/jobs.js"
 import { CompanyEntity, JobEntity } from "./db/types.js"
-import { random } from "nanoid"
+
 import { getCompany } from "./db/companies.js"
 
 export const resolvers = {
 
     Query: {
-        company: (_, {id}) => getCompany(id),
+        company: async (_root, { id }) => {
+      const company = await getCompany(id);
+      if (!company) {
+        throw new GraphQLError('No Company found with id ' + id,
+            {extensions : {code: 'NOT_FOUND'}}
+        )
+      }
+      return company;
+    },
 
         job: (_, {id}) => getJob(id),
 
@@ -26,3 +34,5 @@ export const resolvers = {
         jobs: (company: CompanyEntity) =>  getJobsByCompany(company.id)
     }
 }
+
+
