@@ -1,8 +1,12 @@
 type Query {
   company(id: ID): Company
-  """ requesting jobs offers """
+  """
+  requesting jobs offers
+  """
   jobs: [Job!]!
-  """ requesting on specific job offer """
+  """
+  requesting on specific job offer
+  """
   job(id: ID!): Job
 }
 
@@ -12,7 +16,9 @@ This is the representation of a job offer
 type Job {
   id: ID!
   title: String!
-  """ this date is a iso format """
+  """
+  this date is a iso format
+  """
   date: String!
   description: String
   company: Company!
@@ -26,6 +32,10 @@ type Company {
 }
 
 type Mutation {
-  createJob(title:String!, description:String): Job
+  createJob(input: CreateJobInput!): Job
+}
 
+input CreateJobInput {
+  title: String!
+  description: String
 }
