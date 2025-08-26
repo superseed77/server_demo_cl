@@ -5,6 +5,11 @@
     "src/generated/schema.ts": {
       "plugins": ["typescript", "typescript-resolvers"],
       "config": {
+        "contextType": "../resolver#ResolverContext",
+        "mappers": {
+            "Company": "../db/types.js#CompanyEntity",
+            "Job": "../db/types.js#JobEntity"
+          },
         "skipTypename": true
       }
     }

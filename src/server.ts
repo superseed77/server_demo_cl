@@ -3,7 +3,7 @@ import express from 'express';
 import { ApolloServer } from '@apollo/server';
 import { expressMiddleware as apolloMiddleware } from '@as-integrations/express5';
 import { readFile } from 'node:fs/promises';
-import { resolvers } from './resolver.js';
+import { ResolverContext, resolvers } from './resolver.js';
 import { createCompanyLoader } from './db/companies.js';
 
 const PORT = 9000;
@@ -13,9 +13,9 @@ app.use(express.json());
 
 const typeDefs = await readFile('./schema.graphql', 'utf8');
 
-async function  getContext({req}){
+async function  getContext({req}): Promise<ResolverContext>{
   const companyLoader = createCompanyLoader()
-  const context = { companyLoader }
+  const context:ResolverContext = { companyLoader }
   // add the context to the user
   return context
 }

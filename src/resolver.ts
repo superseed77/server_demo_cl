@@ -2,9 +2,17 @@ import { GraphQLError } from 'graphql'
 import { createJob, getJob, getJobs, getJobsByCompany } from "./db/jobs.js"
 import { CompanyEntity, JobEntity } from "./db/types.js"
 
-import { createCompanyLoader, getCompany } from "./db/companies.js"
+import {  getCompany } from "./db/companies.js"
 
-export const resolvers = {
+import {Resolvers, JobResolvers, CompanyResolvers} from './generated/schema.js'
+import DataLoader from 'dataloader'
+
+export interface ResolverContext {
+  companyLoader: DataLoader<string, CompanyEntity>
+}
+
+
+export const resolvers: Resolvers<ResolverContext> = {
 
     Query: {
         company: async (_root, { id }) => {
