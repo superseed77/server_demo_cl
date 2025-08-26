@@ -1,5 +1,5 @@
 import { GraphQLError } from 'graphql'
-import { getJob, getJobs, getJobsByCompany } from "./db/jobs.js"
+import { createJob, getJob, getJobs, getJobsByCompany } from "./db/jobs.js"
 import { CompanyEntity, JobEntity } from "./db/types.js"
 
 import { getCompany } from "./db/companies.js"
@@ -36,8 +36,22 @@ export const resolvers = {
     },
     Company: {
         jobs: (company: CompanyEntity) => getJobsByCompany(company.id)
+    },
+
+    Mutation: {
+        createJob: (_, { title, description }) => {
+            const companyId = 'FjcJCHJALA4i'
+            return createJob({ companyId, title, description })
+        }
+
     }
+
 }
+
+
+
+
+
 
 function notFoundError(message: string) {
     return new GraphQLError(message,

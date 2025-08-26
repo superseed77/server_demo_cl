@@ -1,5 +1,6 @@
 import { connection } from './connection.js';
 import { JobEntity } from './types.js';
+import { generateId } from './ids.js';
 
 const getJobTable = () => connection.table<JobEntity>('job');
 
@@ -34,19 +35,19 @@ export async function getJob(id: string) {
   return await getJobTable().first().where({ id });
 }
 
-// type CreateJobOptions = Pick<JobEntity, 'companyId' | 'title' | 'description'>;
+type CreateJobOptions = Pick<JobEntity, 'companyId' | 'title' | 'description'>;
 
-// export async function createJob({ companyId, title, description }: CreateJobOptions) {
-//   const job: JobEntity = {
-//     id: generateId(),
-//     companyId,
-//     title,
-//     description,
-//     createdAt: new Date().toISOString(),
-//   };
-//   await getJobTable().insert(job);
-//   return job;
-// }
+export async function createJob({ companyId, title, description }: CreateJobOptions) {
+  const job: JobEntity = {
+    id: generateId(),
+    companyId,
+    title,
+    description,
+    createdAt: new Date().toISOString(),
+  };
+  await getJobTable().insert(job);
+  return job;
+}
 
 // export async function deleteJob(id: string, companyId: string) {
 //   const job = await getJobTable().first().where({ id, companyId });
