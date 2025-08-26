@@ -23,7 +23,7 @@ export const resolvers = {
             }
             return job
         },
-        jobs: () => getJobs()
+        jobs: (_, {limit, offset}) => getJobs(limit, offset)
 
     },
     Job: {

@@ -6,26 +6,26 @@ const getJobTable = () => connection.table<JobEntity>('job');
 
 
 
-export async function getJobs() {
-  const query = getJobTable().select()
-  return await query
-}
+// export async function getJobs() {
+//   const query = getJobTable().select()
+//   return await query
+// }
 
 export async function countJobs() {
   const { count } = await getJobTable().first().count('*', { as: 'count' });
   return count as number;
 }
 
-// export async function getJobs(limit: number, offset: number) {
-//   const query = getJobTable().select().orderBy('createdAt', 'desc');
-//   if (limit) {
-//     query.limit(limit);
-//   }
-//   if (offset) {
-//     query.offset(offset);
-//   }
-//   return await query;
-// }
+export async function getJobs(limit: number, offset: number) {
+  const query = getJobTable().select().orderBy('title', 'desc');
+  if (limit) {
+    query.limit(limit);
+  }
+  if (offset) {
+    query.offset(offset);
+  }
+  return await query;
+}
 
 export async function getJobsByCompany(companyId: string) {
   return await getJobTable().select().where({ companyId });

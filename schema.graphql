@@ -3,7 +3,7 @@ type Query {
   """
   requesting jobs offers
   """
-  jobs: [Job!]!
+  jobs(limit: Int, offset: Int), : [Job!]!
   """
   requesting on specific job offer
   """
