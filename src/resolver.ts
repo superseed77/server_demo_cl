@@ -2,7 +2,7 @@ import { GraphQLError } from 'graphql'
 import { createJob, getJob, getJobs, getJobsByCompany } from "./db/jobs.js"
 import { CompanyEntity, JobEntity } from "./db/types.js"
 
-import { getCompany } from "./db/companies.js"
+import { createCompanyLoader, getCompany } from "./db/companies.js"
 
 export const resolvers = {
 
@@ -27,7 +27,7 @@ export const resolvers = {
 
     },
     Job: {
-        company: (job: JobEntity) => getCompany(job.companyId),
+        company: (job: JobEntity, _arg, {companyLoader}) => companyLoader.load(job.companyId),
 
         date: (job: JobEntity) => {
             console.log(job, 'inside resolver')

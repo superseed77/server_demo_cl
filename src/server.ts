@@ -4,6 +4,7 @@ import { ApolloServer } from '@apollo/server';
 import { expressMiddleware as apolloMiddleware } from '@as-integrations/express5';
 import { readFile } from 'node:fs/promises';
 import { resolvers } from './resolver.js';
+import { createCompanyLoader } from './db/companies.js';
 
 const PORT = 9000;
 
@@ -12,9 +13,15 @@ app.use(express.json());
 
 const typeDefs = await readFile('./schema.graphql', 'utf8');
 
+async function  getContext({req}){
+  const companyLoader = createCompanyLoader()
+  const context = { companyLoader }
+  return context
+}
+
 const apolloServer = new ApolloServer({typeDefs, resolvers})
 await apolloServer.start();
-app.use('', apolloMiddleware(apolloServer))
+app.use('', apolloMiddleware(apolloServer, {context: getContext}))
 
 app.listen({ port: PORT }, () => {
   console.log(`Server running on port ${PORT}`);
