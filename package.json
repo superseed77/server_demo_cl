@@ -21,9 +21,9 @@
     "nanoid": "^5.1.5"
   },
   "devDependencies": {
-    "@graphql-codegen/cli": "^5.0.7",
-    "@graphql-codegen/typescript": "^4.1.6",
-    "@graphql-codegen/typescript-resolvers": "^4.5.1",
+    "@graphql-codegen/cli": "5.0.7",
+    "@graphql-codegen/typescript": "4.1.6",
+    "@graphql-codegen/typescript-resolvers": "4.5.1",
     "@parcel/watcher": "^2.5.1",
     "@tsconfig/node18": "^18.2.4",
     "@types/cors": "^2.8.19",

@@ -16,6 +16,7 @@ const typeDefs = await readFile('./schema.graphql', 'utf8');
 async function  getContext({req}){
   const companyLoader = createCompanyLoader()
   const context = { companyLoader }
+  // add the context to the user
   return context
 }
 
